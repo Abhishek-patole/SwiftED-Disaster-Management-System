@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disaster Response System</title>
+    <style>
+        /* General reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body::-webkit-scrollbar {
+    display: none; /* Hide the scrollbar in Webkit browsers */
+}
+
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    background-color: #f4f4f4;
+    overflow: hidden;
+    overflow-y: scroll;
+}
+
+/* General CSS omitted for brevity */
+
+/* Navbar Styling */
+.navbar {
+    position: fixed; /* Sticks the navbar at the top */
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #cc5200; /* Transparent by default */
+    transition: background-color 0.3s ease-in-out; /* Smooth transition on scroll */
+    z-index: 999; /* Ensure the navbar is on top */
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #fff;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    font-weight: bold;
+}
+
+.nav-links a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 1rem;
+}
+
+.btn {
+    background-color: #ff6600;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    margin: 20px;
+}
+
+.btn:hover {
+    background-color: #e65c00;
+}
+
+
+/* Hero Section */
+.hero {
+    background: url('fire1.jpg') no-repeat center center/cover;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    color: #fff;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+}
+
+.hero .btn {
+    padding: 15px 30px;
+    background-color: #ff6600;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    font-size: 1.2rem;
+    border-radius: 10px;
+    
+}
+
+.btn:hover {
+    background-color: #e65c00;
+}
+
+/* About, Services, and Contact Sections */
+.about, .services, .contact {
+    padding: 50px;
+    text-align: center;
+    background-color: #fff;
+}
+
+.about {
+    background-color: #fef4e8; /* Light warm background */
+    padding: 60px;
+}
+
+.about h2 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    color: #cc5200; /* Match the warm orange theme */
+}
+
+.about p {
+    font-size: 1.2rem;
+    line-height: 1.8;
+    margin-bottom: 30px;
+    color: #333; /* Darker gray for readability */
+}
+
+.about img {
+    width: 80%;
+    max-width: 600px;
+    border-radius: 15px;
+    margin-top: 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+.how-it-works {
+    padding: 60px;
+    background-color: #fef4e8;
+    text-align: center;
+}
+
+.how-it-works h2 {
+    font-size: 2.5rem;
+    color: #333;
+    margin-bottom: 50px;
+}
+
+.steps-container {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    align-items: center;
+}
+
+.step {
+    display: flex;
+    gap: 20px;
+    background-color: #ffffff;
+    border-radius: 15px;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+    padding: 30px;
+    width: 80%;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.step-number {
+    background-color: #cc5200;
+    color: white;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.8rem;
+    font-weight: bold;
+}
+
+.step-content {
+    flex: 1;
+    text-align: left;
+}
+
+.step-content h3 {
+    font-size: 1.6rem;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.step-content p {
+    font-size: 1rem;
+    color: #666;
+    line-height: 1.6;
+}
+
+.step:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+@media (max-width: 768px) {
+    .step {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .step-content {
+        text-align: center;
+    }
+
+    .step-number {
+        width: 50px;
+        height: 50px;
+        font-size: 1.5rem;
+    }
+}
+
+/* Services Section */
+.services {
+    background-color: #fff6e6; /* Light cream color for contrast */
+}
+
+.services h2 {
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+    color: #cc5200; /* Consistent color palette */
+}
+
+.service-cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+}
+
+.card {
+    background-color: #fef4e8; /* Subtle warm color for the cards */
+    padding: 25px;
+    border-radius: 15px;
+    width: 300px;
+    text-align: center;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card img {
+    width: 60px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.card p {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #555;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Contact section */
+.contact {
+    background-color: #ffcc99; /* Warm orange tone */
+}
+
+.contact h2 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    color: #cc5200;
+}
+
+.contact form {
+    max-width: 500px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.contact input, .contact textarea {
+    padding: 15px;
+    font-size: 1.1rem;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    background-color: #fff;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.contact input[type="submit"] {
+    background-color: #cc5200;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.contact input[type="submit"]:hover {
+    background-color: #b34700;
+}
+
+/* Footer */
+footer {
+    background-color: #333;
+    color: #fff;
+    text-align: center;
+    padding: 10px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .service-cards {
+        flex-direction: column;
+        gap: 20px;
+    }
+}
+
+.flex{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo">SwiftAid</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home" class="hero">
+        <h1>Welcome to the Disaster Response System</h1>
+        <p>Your trusted platform for emergency response and preparedness.</p>
+        <div class="flex">
+            <button class="btn" id="signUpBtn" onclick="window.location.href='/user/signup';">Sign Up</button>
+        <button class="btn" id="loginBtn" onclick="window.location.href='/user/login';">Login</button>
+        </div>
+            
+    </section>
+
+    <!-- About Us Section -->
+    <section class="about" id="about">
+        <h2>About Us</h2>
+        <p>
+            Our Disaster Response System is dedicated to ensuring timely and effective emergency responses.
+            We provide a platform for users and responders to collaborate in real-time and manage incidents
+            effectively to save lives and protect communities.
+        </p>
+        <img src="/aboutUs.webp" alt="About Us Image">
+    </section>
+<!-- How the Website Works Section -->
+<section class="how-it-works" id="how-it-works">
+    <h2>How Our Website Works</h2>
+    <div class="steps-container">
+        <div class="step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+                <h3>Sign Up</h3>
+                <p>Create an account using your email and basic details. This will give you access to the platform’s features.</p>
+            </div>
+        </div>
+        <div class="step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+                <h3>Report Incidents</h3>
+                <p>Easily report disasters or emergencies in real-time with detailed descriptions for responders.</p>
+            </div>
+        </div>
+        <div class="step">
+            <div class="step-number">3</div>
+            <div class="step-content">
+                <h3>Stay Updated</h3>
+                <p>Receive live updates and alerts on ongoing incidents, allowing you to stay informed.</p>
+            </div>
+        </div>
+        <div class="step">
+            <div class="step-number">4</div>
+            <div class="step-content">
+                <h3>Get Help</h3>
+                <p>Our responders are notified of your report and can reach you for assistance quickly.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <h2>Our Services</h2>
+        <div class="service-cards">
+            <div class="card">
+                <img src="/incidentReporting.jpg" alt="Incident Reporting Icon">
+                <h3>Incident Reporting</h3>
+                <p>Quickly report incidents with real-time updates and status tracking for all users.</p>
+            </div>
+            <div class="card">
+                <img src="/resourceManagement.jpg" alt="Resource Management Icon">
+                <h3>Resource Management</h3>
+                <p>Efficient allocation of personnel and equipment during emergency situations.</p>
+            </div>
+            <div class="card">
+                <img src="/communityAlert.jpg" alt="Community Alerts Icon">
+                <h3>Community Alerts</h3>
+                <p>Stay informed with real-time alerts and updates during ongoing disasters.</p>
+            </div>
+            <div class="card">
+                <img src="/analitics.webp" alt="Analytics & Reporting Icon">
+                <h3>Analytics & Reporting</h3>
+                <p>Generate reports and analyze disaster response data for better decision-making.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <h2>Contact Us</h2>
+        <form id="contactForm">
+            <input type="text" placeholder="Your Name" required>
+            <input type="email" placeholder="Your Email" required>
+            <textarea placeholder="Your Message" rows="5" required></textarea>
+            <input type="submit" value="Send Message">
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Disaster Response System. All rights reserved.</p>
+    </footer>
+    <script>
+        // Handling dynamic behavior for Sign In, Sign Up, and Learn More buttons
+
+document.getElementById("signInBtn").addEventListener("click", () => {
+    window.location.href = "signin.html";
+});
+
+document.getElementById("signUpBtn").addEventListener("click", () => {
+    window.location.href = "signup.html";
+});
+
+ 
+document.getElementById("howItWorksBtn").addEventListener("click", () => {
+    window.scrollTo({
+        top: document.getElementById("how-it-works").offsetTop,
+        behavior: "smooth"
+    });
+});
+
+    </script>
+</body>
+</html>

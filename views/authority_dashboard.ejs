@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Authority Dashboard</title>
+    <style>
+        /* Styles from Incoming Incidents */
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+
+        header {
+            background-color: #424242;
+            color: #fff;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+
+        .container {
+            padding: 20px;
+        }
+
+        .section {
+            background-color: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        table, th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #000;
+            color: #fff;
+        }
+
+        button {
+            background-color: #ff4c4c;
+            color: #fff;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #d93d3d;
+        }
+
+        .en-route {
+            background-color: #4caf50;
+            color: white;
+            font-weight: bold;
+            padding: 8px;
+            border-radius: 4px;
+        }
+
+        button:disabled {
+            background-color: #d3d3d3;
+            color: #fff;
+            cursor: not-allowed;
+        }
+
+        /* Styles specific to Authority Dashboard */
+
+        .accept-btn {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .accept-btn:hover {
+            background-color: #45a049;
+        }
+
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Emergency Reports</h1>
+</header>
+
+<div class="container">
+    <div class="section">
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Phone</th>
+                    <th>Emergency Type</th>
+                    <th>Location</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% report.forEach((emergency) => { %>
+                    <tr>
+                        <td><%= emergency.name %></td>
+                        <td><%= emergency.phone %></td>
+                        <td><%= emergency.emergencyType %></td>
+                        <td>Lat: <%= emergency.location.lat %>, Lng: <%= emergency.location.lng %></td>
+                        <td>
+                            <form action="/authority/accept/<%= emergency._id %>" method="POST">
+                                <button class="accept-btn" type="submit">Accept</button>
+                            </form>
+                        </td>
+                    </tr>
+                <% }); %>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+</body>
+</html>

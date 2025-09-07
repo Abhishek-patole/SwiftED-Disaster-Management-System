@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f9f9f9;
+            padding: 20px;
+        }
+        .dashboard {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        h1 {
+            color: #333;
+        }
+        .status {
+            margin: 20px 0;
+        }
+        ul {
+            padding-left: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard">
+        <h1>Emergency Report Status</h1>
+
+        <% if (report.status === 'accepted') { %>
+            <div class="status">
+                <p><strong>Status:</strong> Your emergency report has been accepted by the authorities!</p>
+                <p><strong>Authority Phone:</strong> 123-456-7890</p> <!-- You can dynamically show authority number -->
+                <p><strong>Safety Measures:</strong></p>
+                <ul>
+                    <li>Stay calm and avoid hazardous areas.</li>
+                    <li>Move to a safe location if possible.</li>
+                    <li>Wait for emergency services to arrive.</li>
+                </ul>
+            </div>
+        <% } else { %>
+            <div class="status">
+                <p><strong>Status:</strong> Your emergency report is still being processed. Please wait for further instructions.</p>
+            </div>
+        <% } %>
+    </div>
+</body>
+</html>

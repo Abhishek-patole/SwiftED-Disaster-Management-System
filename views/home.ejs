@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disaster Reporting</title>
+    <style>
+        /* Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f9f9f9;
+            color: #000;
+            /* Change color to black */
+        }
+
+
+        /* Header Styles */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            background: linear-gradient(45deg, #4b79a1, #283e51);
+            color: white;
+        }
+
+        .logo h2 {
+            font-size: 1.8rem;
+            font-weight: 600;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: #ffdf00;
+        }
+
+        /* Main Section */
+        main {
+            padding-bottom: 50px;
+        }
+
+
+        .hero {
+            height: 70vh;
+            background-image: url('https://example.com/hero-image.jpg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: black;
+            /* Change this */
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+            /* Optional: adjust or remove shadow */
+        }
+
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+        }
+
+        .emergency-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-weight: 500;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Button Colors */
+        .fire-btn {
+            background: linear-gradient(45deg, #ff4b2b, #ff416c);
+            color: white;
+        }
+
+        .flood-btn {
+            background: linear-gradient(45deg, #00c6ff, #0072ff);
+            color: white;
+        }
+
+        .medical-btn {
+            background: linear-gradient(45deg, #00b09b, #96c93d);
+            color: white;
+        }
+
+        /* Cards Section */
+        .info-cards {
+            display: flex;
+            justify-content: space-evenly;
+            margin-top: -50px;
+            gap: 20px;
+            padding: 20px 50px;
+        }
+
+        .card {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            width: 30%;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            font-size: 1rem;
+            margin-bottom: 20px;
+        }
+
+        .card button {
+            padding: 10px 20px;
+            background-color: #4b79a1;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .card button:hover {
+            background-color: #283e51;
+        }
+
+        /* Footer Styles */
+        footer {
+            background-color: #283e51;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            header {
+                padding: 10px 20px;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .emergency-buttons {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .info-cards {
+                flex-direction: column;
+                width: 90%;
+                margin: 0 auto;
+            }
+
+            .card {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="logo">
+            <h2>Disaster Reporting</h2>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="/home1">Home</a></li>
+                <% if (!user) { %>
+                    <li><a href="user/signup">Login</a></li>
+                    <li><a href="user/signup">Sign Up</a></li>
+                    <% } else { %>
+                        <li><a href="/profile">
+                                <%= user.name %>
+                            </a></li>
+                        <li><a href="/education">Education</a></li>
+                        <li><a href="/user/logout">Logout</a></li>
+                        <% } %>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>Stay Prepared, Stay Safe</h1>
+            <p>Select an emergency type below to notify authorities immediately.</p>
+
+            <div class="emergency-buttons">
+                <button class="fire-btn" onclick="submitReport('fire')">🔥 Fire Emergency</button>
+                <button class="flood-btn" onclick="submitReport('flood')">🌊 Flood Emergency</button>
+                <button class="medical-btn" onclick="submitReport('medical')">🚑 Medical Emergency</button>
+            </div>
+        </section>
+
+        <!-- Cards Section -->
+        <section class="info-cards">
+            <div class="card">
+                <h3>Community</h3>
+                <p>Join hands with your community to stay informed and support each other during emergencies. Stay
+                    updated on local resources, volunteer opportunities, and ways to help those in need.</p>
+                <form action="/community" method="GET">
+                    <button type="submit">Submit Report</button>
+                </form>
+            </div>
+
+           
+        </section>
+    </main>
+    <!--     
+    <footer>
+        <p>&copy; 2024 Disaster Reporting System. All rights reserved.</p>
+    </footer>
+     -->
+    <script>
+        // Declare variables for storing the location
+        let latitude = null;
+        let longitude = null;
+
+        // Function to get the user's location
+        function getLocation(callback) {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(function (position) {
+                    latitude = position.coords.latitude;
+                    longitude = position.coords.longitude;
+                    document.getElementById('location-status').textContent = "Location captured!";
+                    callback();  // Call the callback function once location is captured
+                }, function (error) {
+                    document.getElementById('location-status').textContent = "Location access denied.";
+                    console.error('Location error:', error);
+                });
+            } else {
+                document.getElementById('location-status').textContent = "Geolocation is not supported by this browser.";
+            }
+        }
+
+        // Function to submit the emergency report
+        function submitReport(emergencyType) {
+            // Redirect to the form page with emergency type as query parameter
+            window.location.href = `/report-form?emergencyType=${emergencyType}`;
+        }
+
+        // Function to submit the emergency report
+        //         function submitReport(emergencyType) {
+        //     // Redirect to the form page with emergency type as query parameter
+        //     window.location.href = `/report-form?emergencyType=${emergencyType}`;
+        // }
+        //         document.querySelector('.fire-btn').addEventListener('click', function() {
+        //     alert('Fire emergency reported. Authorities are being notified.');
+        // });
+
+        // document.querySelector('.flood-btn').addEventListener('click', function() {
+        //     alert('Flood emergency reported. Authorities are being notified.');
+        // });
+
+        // document.querySelector('.medical-btn').addEventListener('click', function() {
+        //     alert('Medical emergency reported. Authorities are being notified.');
+        // });
+    </script>
+</body>
+
+</html>

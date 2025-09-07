@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Learning: Safety Puzzle Games</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(120deg, #74b9ff, #ff9ff3, #ff6b6b);
+            background-size: 400% 400%;
+            animation: gradientBackground 15s ease infinite;
+        }
+
+        @keyframes gradientBackground {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        h1 {
+            color: #ffffff;
+            text-align: center;
+            font-weight: 600;
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        p {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #ffffff;
+            margin-bottom: 40px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .puzzle-area {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .puzzle-piece {
+            background: linear-gradient(45deg, #74b9ff, #0984e3);
+            width: 220px;
+            height: 150px;
+            border-radius: 15px;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.2rem;
+            font-weight: 500;
+            margin: 15px;
+            cursor: grab;
+            box-shadow: 0px 8px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .puzzle-piece:hover {
+            transform: translateY(-5px);
+            box-shadow: 0px 15px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .drop-zone {
+            background-color: #dfe6e9;
+            width: 220px;
+            height: 150px;
+            border-radius: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.1rem;
+            margin: 15px;
+            border: 2px dashed #b2bec3;
+            transition: background-color 0.3s ease, border-color 0.3s ease;
+        }
+
+        .correct {
+            background-color: #55efc4;
+            border-color: #00b894;
+            box-shadow: 0px 10px 15px rgba(0, 0, 0, 0.1);
+            color: #2d3436;
+            font-weight: 600;
+        }
+
+        .wrong {
+            background-color: #ff7675;
+            border-color: #d63031;
+        }
+
+        .completion-message {
+            background-color: #28a745;
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            font-size: 1.5rem;
+            font-weight: 500;
+            margin-top: 30px;
+            display: none;
+            animation: fadeIn 1s ease forwards;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: #ffffff;
+            margin: 30px 0 10px;
+            text-align: left;
+            border-bottom: 3px solid #ffffff;
+            display: inline-block;
+            padding-bottom: 5px;
+            font-weight: 600;
+        }
+
+        @keyframes fadeIn {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            .puzzle-piece, .drop-zone {
+                width: 180px;
+                height: 120px;
+            }
+            .section-title {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Interactive Safety Puzzle Games</h1>
+    <p>Drag and drop the correct safety actions to the appropriate scenarios. Let's see how well you can prepare!</p>
+
+    <h2 class="section-title">Fire Safety</h2>
+    <div class="puzzle-area">
+        <div class="puzzle-piece" draggable="true" id="stop-drop-roll">Stop, Drop, and Roll</div>
+        <div class="puzzle-piece" draggable="true" id="evacuate">Evacuate Immediately</div>
+        <div class="puzzle-piece" draggable="true" id="extinguisher">Use Fire Extinguisher</div>
+    </div>
+
+    <div class="puzzle-area">
+        <div class="drop-zone" data-correct="evacuate">In case of fire alarm</div>
+        <div class="drop-zone" data-correct="stop-drop-roll">If clothes catch fire</div>
+        <div class="drop-zone" data-correct="extinguisher">If small fire occurs</div>
+    </div>
+
+    <h2 class="section-title">Flood Preparedness</h2>
+    <div class="puzzle-area">
+        <div class="puzzle-piece" draggable="true" id="move-higher">Move to higher ground</div>
+        <div class="puzzle-piece" draggable="true" id="turn-off-electricity">Turn off electricity</div>
+        <div class="puzzle-piece" draggable="true" id="emergency-kit">Prepare emergency kit</div>
+    </div>
+
+    <div class="puzzle-area">
+        <div class="drop-zone" data-correct="move-higher">If a flood warning is issued</div>
+        <div class="drop-zone" data-correct="turn-off-electricity">Before leaving your home</div>
+        <div class="drop-zone" data-correct="emergency-kit">Before floods occur</div>
+    </div>
+
+    <h2 class="section-title">First Aid Training</h2>
+    <div class="puzzle-area">
+        <div class="puzzle-piece" draggable="true" id="apply-pressure">Apply pressure to wound</div>
+        <div class="puzzle-piece" draggable="true" id="check-breathing">Check for breathing</div>
+        <div class="puzzle-piece" draggable="true" id="cpr">Start CPR</div>
+    </div>
+
+    <div class="puzzle-area">
+        <div class="drop-zone" data-correct="apply-pressure">If there is a bleeding injury</div>
+        <div class="drop-zone" data-correct="check-breathing">If someone is unconscious</div>
+        <div class="drop-zone" data-correct="cpr">If no pulse is found</div>
+    </div>
+
+    <div class="completion-message" id="completion-message">
+        Congratulations! You completed all the puzzles correctly!
+    </div>
+</div>
+
+<script>
+    const puzzlePieces = document.querySelectorAll('.puzzle-piece');
+    const dropZones = document.querySelectorAll('.drop-zone');
+    let completedPuzzles = 0;
+
+    puzzlePieces.forEach(piece => {
+        piece.addEventListener('dragstart', dragStart);
+    });
+
+    function dragStart(e) {
+        e.dataTransfer.setData('text', e.target.id);
+    }
+
+    dropZones.forEach(zone => {
+        zone.addEventListener('dragover', dragOver);
+        zone.addEventListener('drop', dropPiece);
+    });
+
+    function dragOver(e) {
+        e.preventDefault();
+    }
+
+    function dropPiece(e) {
+        e.preventDefault();
+        const droppedPieceId = e.dataTransfer.getData('text');
+        const correctAnswer = e.target.getAttribute('data-correct');
+
+        if (droppedPieceId === correctAnswer) {
+            e.target.classList.add('correct');
+            e.target.innerHTML = document.getElementById(droppedPieceId).innerHTML;
+            completedPuzzles++;
+
+            if (completedPuzzles === dropZones.length) {
+                document.getElementById('completion-message').style.display = 'block';
+            }
+        } else {
+            e.target.classList.add('wrong');
+        }
+    }
+</script>
+</body>
+</html>

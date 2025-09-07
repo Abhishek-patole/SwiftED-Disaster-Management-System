@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <title>Disaster Management Analytics</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f7f7f7;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+        header {
+            background: linear-gradient(45deg, #ff5722, #ff4081);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 34px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 20px;
+        }
+        .analytics-section {
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .analytics-section h2 {
+            color: #ff5722;
+            margin-bottom: 20px;
+            font-size: 26px;
+        }
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .card {
+            background-color: #f5f5f5;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        .card h3 {
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+        .card p {
+            font-size: 16px;
+            color: #555;
+        }
+        .card i {
+            font-size: 30px; /* Adjust icon size */
+            color: #ff5722; /* Icon color */
+            margin-bottom: 10px; /* Space below the icon */
+        }
+        .theoretical-card {
+            border-radius: 10px;
+            padding: 20px;
+            color: #fff; /* Text color for better contrast */
+        }
+        .theoretical-card:nth-child(1) {
+            background: linear-gradient(45deg, #2196f3, #64b5f6); /* Blue gradient */
+        }
+        .theoretical-card:nth-child(2) {
+            background: linear-gradient(45deg, #ff9800, #ffb74d); /* Orange gradient */
+        }
+        .theoretical-card:nth-child(3) {
+            background: linear-gradient(45deg, #9c27b0, #d4a1dd); /* Purple gradient */
+        }
+        .chart {
+            margin: 30px 0;
+            background-color: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+        }
+        .chart-title {
+            text-align: center;
+            font-size: 22px;
+            color: #ff5722;
+            margin-bottom: 20px;
+        }
+        canvas {
+            max-width: 100%; /* Make canvas responsive */
+            height: auto; /* Ensure responsive height */
+            max-height: 300px; /* Limit the maximum height of the charts */
+        }
+        .theoretical-card i:nth-child(1) {
+            color: #ffffff; /* White icon for green card */
+        }
+        .theoretical-card i:nth-child(2) {
+            color: #ffffff; /* White icon for blue card */
+        }
+        .theoretical-card i:nth-child(3) {
+            color: #ffffff; /* White icon for orange card */
+        }
+        .theoretical-card i:nth-child(4) {
+            color: #ffffff; /* White icon for purple card */
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Disaster Management System Analytics</h1>
+</header>
+
+<div class="container">
+    
+    <!-- Real-time Monitoring Section -->
+    <div class="analytics-section">
+        <h2>Real-time Data Monitoring</h2>
+        <div class="cards">
+            <div class="card">
+                <h3>Active Alerts</h3>
+                <i class="fas fa-bell"></i>
+                <p><strong>Flood Alerts:</strong> 5</p>
+                <p><strong>Medical Emergencies:</strong> 3</p>
+                <p><strong>Fire Disasters:</strong> 2</p>
+            </div>
+            <div class="card">
+                <h3>Ongoing Responses</h3>
+                <i class="fas fa-sync-alt"></i>
+                <p><strong>Total Ongoing:</strong> 10</p>
+                <p><strong>Teams Deployed:</strong> 7</p>
+            </div>
+            <div class="card">
+                <h3>Total Incidents</h3>
+                <i class="fas fa-list-alt"></i>
+                <p><strong>This Year:</strong> 165</p>
+            </div>
+            <div class="card">
+                <h3>Resource Availability</h3>
+                <i class="fas fa-box-open"></i>
+                <p><strong>Rescue Teams:</strong> 15</p>
+                <p><strong>Medical Supplies:</strong> 200 kits</p>
+            </div>
+        </div>
+    </div>
+
+    
+
+    <!-- Incident Analytics Section -->
+    <div class="analytics-section">
+        <h2>Incident Analytics</h2>
+        <div class="chart">
+            <h3 class="chart-title">Disaster Frequency by Type (Last 12 Months)</h3>
+            <canvas id="incidentChart" width="400" height="200"></canvas>
+        </div>
+    </div>
+
+    <!-- Insights Section without title -->
+    <div class="analytics-section">
+        <div class="cards">
+            <div class="card theoretical-card">
+                <h3>Disaster Preparedness</h3>
+                <i class="fas fa-shield-alt"></i>
+                <p>Effective preparedness reduces the impact of disasters. It involves risk assessment, resource allocation, and training for response teams.</p>
+            </div>
+            <!-- <div class="card theoretical-card">
+                <h3>Response Strategies</h3>
+                <i class="fas fa-lightning-bolt"></i>
+                <p>Rapid response is critical during emergencies. Establishing clear communication channels and protocols ensures timely assistance and resource deployment.</p>
+            </div> -->
+            <div class="card theoretical-card">
+                <h3>Community Engagement</h3>
+                <i class="fas fa-people-carry"></i>
+                <p>Involving communities in disaster management fosters resilience. Educating the public and training volunteers enhance local response capabilities.</p>
+            </div>
+            <div class="card theoretical-card">
+                <h3>Post-Disaster Recovery</h3>
+                <i class="fas fa-hands-helping"></i>
+                <p>Recovery involves restoring services and infrastructure. Long-term planning is essential for sustainable recovery and reducing future vulnerabilities.</p>
+            </div>
+        </div>
+    </div>
+
+    
+    <!-- Response Time Analysis Section -->
+    <div class="analytics-section">
+        <h2>Response Time Analysis</h2>
+        <div class="chart">
+            <h3 class="chart-title">Average Response Time (in minutes)</h3>
+            <canvas id="responseChart" width="400" height="200"></canvas>
+        </div>
+    </div>
+
+    <!-- Resource Allocation Section -->
+    <div class="analytics-section">
+        <h2>Resource Allocation</h2>
+        <div class="cards">
+            <div class="card">
+                <h3>Rescue Teams</h3>
+                <i class="fas fa-user-md"></i>
+                <p><strong>Available:</strong> 15</p>
+                <p><strong>Deployed:</strong> 7</p>
+            </div>
+            <div class="card">
+                <h3>Medical Supplies</h3>
+                <i class="fas fa-medkit"></i>
+                <p><strong>Available Kits:</strong> 200</p>
+                <p><strong>Deployed Kits:</strong> 50</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Community Engagement Insights -->
+    <div class="analytics-section">
+        <h2>Community Engagement</h2>
+        <div class="chart">
+            <h3 class="chart-title">Volunteer Participation (Last 6 Months)</h3>
+            <canvas id="volunteerChart" width="300" height="200"></canvas> <!-- Smaller canvas width -->
+        </div>
+    </div>
+    
+
+</div>
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    // Incident Frequency Chart
+    const incidentCtx = document.getElementById('incidentChart').getContext('2d');
+    const incidentChart = new Chart(incidentCtx, {
+        type: 'bar',
+        data: {
+            labels: ['Flood', 'Fire', 'Medical Emergency'],
+            datasets: [{
+                label: 'Number of Incidents',
+                data: [50, 35, 80], // Mock data
+                backgroundColor: [
+                    '#2196f3',
+                    '#ff5722',
+                    '#4caf50'
+                ]
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+
+    // Response Time Chart
+    const responseCtx = document.getElementById('responseChart').getContext('2d');
+    const responseChart = new Chart(responseCtx, {
+        type: 'line',
+        data: {
+            labels: ['January', 'February', 'March', 'April', 'May', 'June'],
+            datasets: [{
+                label: 'Average Response Time (minutes)',
+                data: [30, 25, 20, 35, 30, 28], // Mock data
+                backgroundColor: '#ff4081',
+                borderColor: '#ff4081',
+                fill: false,
+                tension: 0.3
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+
+    // Volunteer Participation Chart
+    const volunteerCtx = document.getElementById('volunteerChart').getContext('2d');
+    const volunteerChart = new Chart(volunteerCtx, {
+        type: 'doughnut',
+        data: {
+            labels: ['Flood Response', 'Medical Aid', 'Fire Disaster Relief'],
+            datasets: [{
+                label: 'Volunteers',
+                data: [60, 80, 40], // Mock data
+                backgroundColor: [
+                    '#ff5722',
+                    '#4caf50',
+                    '#2196f3'
+                ]
+            }]
+        },
+        options: {
+            responsive: true
+        }
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disaster Report Form</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css?family=Montserrat:400,800');
+
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        form {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            max-width: 450px;
+            margin: auto;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        form div {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #555;
+        }
+
+        input[type="text"], input[type="tel"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus, input[type="tel"]:focus {
+            border-color: #007bff;
+            outline: none;
+        }
+
+        button {
+            padding: 12px 20px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s, transform 0.2s;
+            width: 100%; /* Full width */
+        }
+
+        button:hover {
+            background-color: #0056b3;
+            transform: translateY(-2px); /* Lift effect */
+        }
+
+        button:active {
+            transform: translateY(0); /* Reset lift effect */
+        }
+
+        p {
+            text-align: center;
+            color: #666;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Emergency Report Form</h1>
+    <p>Please confirm the details and submit the report.</p>
+
+    <!-- Form to submit emergency details -->
+    <form action="/report/submit-report" method="POST">
+        <div>
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" value="<%= name %>" readonly>
+        </div>
+        <div>
+            <label for="phone">Phone</label>
+            <input type="tel" id="phone" name="phone" value="<%= phone %>" readonly>
+        </div>
+        <div>
+            <label for="emergencyType">Emergency Type</label>
+            <input type="text" id="emergencyType" name="emergencyType" value="<%= emergencyType %>" readonly>
+        </div>
+        <div>
+            <label for="location">Location</label>
+            <input type="text" id="location" name="location" readonly>
+        </div>
+        <button type="submit">Submit Report</button>
+    </form>
+
+    <script>
+        let latitude = null;
+        let longitude = null;
+
+        // Get location and fill the location field
+        function getLocation() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(function (position) {
+                    latitude = position.coords.latitude;
+                    longitude = position.coords.longitude;
+
+                    // Fill the location field
+                    document.getElementById('location').value = `Lat: ${latitude}, Long: ${longitude}`;
+
+                    // Log location in the console
+                    console.log(`Latitude: ${latitude}, Longitude: ${longitude}`);
+                }, function (error) {
+                    console.error('Error fetching location:', error);
+                    alert('Unable to fetch location. Please enable location services.');
+                });
+            } else {
+                alert('Geolocation is not supported by this browser.');
+            }
+        }
+
+        // Fetch the location when the form page loads
+        window.onload = getLocation;
+    </script>
+
+</body>
+</html>
